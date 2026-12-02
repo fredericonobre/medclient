@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MedClient — Agendamento de Consultas</title>
+  <title>MedClient — Cadastro de Pacientes</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -11,27 +11,97 @@
 
   <header>
     <h1>MedClient</h1>
-    <p>Agendamento de consultas</p>
+    <p>Cadastro de pacientes</p>
   </header>
 
   <main>
-    <!-- Formulário de cadastro/edição (Create e Update) -->
+    <!-- Formulário de cadastro e edição (Create e Update) -->
     <section id="secao-formulario">
-      <h2>Nova consulta</h2>
-      <form id="form-consulta">
-        <!-- Campos serão definidos a partir do SRS -->
+      <h2 id="titulo-formulario">Novo paciente</h2>
+
+      <form id="form-paciente">
+        <!-- Guarda o id do paciente em edição; vazio = novo cadastro -->
+        <input type="hidden" id="paciente-id">
+
+        <fieldset>
+          <legend>Dados pessoais</legend>
+
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" required minlength="3">
+
+          <label for="cpf">CPF (somente números)</label>
+          <input type="text" id="cpf" required pattern="\d{11}" maxlength="11"
+                 title="Digite os 11 números do CPF, sem pontos ou traço">
+
+          <label for="nascimento">Data de nascimento</label>
+          <input type="date" id="nascimento" required>
+
+          <label for="email">E-mail</label>
+          <input type="email" id="email" required>
+
+          <label for="telefone">Telefone com DDD (somente números)</label>
+          <input type="tel" id="telefone" required pattern="\d{10,11}" maxlength="11"
+                 title="Digite DDD + número, 10 ou 11 dígitos">
+        </fieldset>
+
+        <fieldset>
+          <legend>Endereço</legend>
+
+          <label for="cep">CEP (somente números)</label>
+          <input type="text" id="cep" required pattern="\d{8}" maxlength="8"
+                 title="Digite os 8 números do CEP">
+
+          <label for="logradouro">Rua</label>
+          <input type="text" id="logradouro" required>
+
+          <label for="numero">Número</label>
+          <input type="number" id="numero" required min="1">
+
+          <label for="bairro">Bairro</label>
+          <input type="text" id="bairro" required>
+
+          <!-- Preenchidos apenas pelo ViaCEP -->
+          <label for="cidade">Cidade</label>
+          <input type="text" id="cidade" readonly>
+
+          <label for="uf">UF</label>
+          <input type="text" id="uf" readonly>
+        </fieldset>
+
+        <p id="msg-erro" class="erro"></p>
+
+        <div class="botoes">
+          <button type="submit" id="btn-salvar">Salvar</button>
+          <button type="button" id="btn-cancelar" hidden>Cancelar edição</button>
+        </div>
       </form>
     </section>
 
-    <!-- Listagem dos registros (Read e Delete) -->
+    <!-- Listagem dos pacientes (Read e Delete) -->
     <section id="secao-lista">
-      <h2>Consultas agendadas</h2>
-      <div id="lista-consultas"></div>
+      <h2>Pacientes cadastrados</h2>
+
+      <div class="tabela-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>CPF</th>
+              <th>Telefone</th>
+              <th>Cidade/UF</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="lista-pacientes">
+            <!-- Linhas geradas pelo JavaScript -->
+          </tbody>
+        </table>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>Projeto acadêmico — Programação Web I — TADS, IFPR Cascavel</p>
+    <p>Programação Web — TADS, IFPR Cascavel</p>
   </footer>
 
 </body>

@@ -2,7 +2,7 @@
 
 Aplicação web de página única (SPA) para cadastro e gerenciamento de consultas de uma clínica médica, com CRUD completo e persistência no `localStorage` do navegador.
 
-Projeto final de **Programação Web I** — TADS, IFPR Campus Cascavel. Baseado na Especificação de Requisitos de Software (SRS) do MedClient, elaborada na disciplina de Engenharia de Software.
+Projeto final de **Programação Web** — TADS, IFPR Cascavel. Baseado na Especificação de Requisitos de Software (SRS) do MedClient, elaborada na disciplina de Engenharia de Software.
 
 ## Status
 
