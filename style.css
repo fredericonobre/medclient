@@ -675,6 +675,36 @@ fieldset.uma-coluna {
   margin-bottom: 0.75rem;
 }
 
+/* Seta que indica que o título abre e fecha um conteúdo.
+   (O display: flex do summary esconde a seta padrão do navegador.) */
+#painel-demonstracao summary::before,
+.politica summary::before {
+  content: "▸";
+  display: inline-block;
+  margin-right: 0.5rem;
+  font-size: 1.2rem;
+  transition: transform 0.2s;
+}
+
+#painel-demonstracao details[open] > summary::before,
+.politica[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+#painel-demonstracao summary:hover,
+.politica summary:hover {
+  text-decoration: underline;
+}
+
+.dica-abrir {
+  font-weight: normal;
+  margin-left: 0.4rem;
+}
+
+#painel-demonstracao details[open] .dica-abrir {
+  display: none;
+}
+
 /* =============================================================
    10. RESPONSIVIDADE (RNF10)
    Em telas estreitas: campos empilhados e cada linha das tabelas
