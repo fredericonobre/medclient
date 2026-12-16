@@ -3,87 +3,191 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MedClient — Cadastro de Pacientes</title>
+  <title>MedClient — Agendamento de Consultas</title>
+  <!-- Ícone da aba: uma cruz verde-azulada, desenhada em SVG -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f766e'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <!-- Módulo JavaScript: carregado depois do HTML, com import/export -->
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
 
   <header>
     <h1>MedClient</h1>
-    <p>Cadastro de pacientes</p>
+    <p>Agendamento de consultas</p>
   </header>
 
-  <main>
-    <!-- Formulário de cadastro e edição (Create e Update) -->
-    <section id="secao-formulario">
-      <h2 id="titulo-formulario">Novo paciente</h2>
+  <!-- Menu: montado pelo JavaScript conforme o perfil do usuário -->
+  <nav id="menu" aria-label="Menu principal"></nav>
 
-      <form id="form-paciente">
-        <!-- Guarda o id do paciente em edição; vazio = novo cadastro -->
-        <input type="hidden" id="paciente-id">
+  <!-- Avisos que passam de uma tela para outra (ex.: "Sessão expirada") -->
+  <div id="aviso" role="status" aria-live="polite"></div>
 
+  <!-- Área onde cada tela é desenhada -->
+  <main id="app" tabindex="-1"></main>
+
+  <!-- Painel do modo demonstração: relógio simulado e ferramentas -->
+  <aside id="painel-demonstracao" aria-label="Modo demonstração"></aside>
+
+  <footer>
+    <p>Programação Web e Engenharia de Software — TADS, IFPR Cascavel</p>
+  </footer>
+
+
+  <!-- =============================================================
+       TEMPLATES DAS TELAS
+       Cada <template> é o HTML de uma tela. O JavaScript copia o
+       template para dentro do <main> e preenche os dados.
+       ============================================================= -->
+
+  <!-- Login (RF02, UC06) -->
+  <template id="tpl-login">
+    <section>
+      <h2>Entrar</h2>
+      <form id="form-login">
         <fieldset>
-          <legend>Dados pessoais</legend>
+          <legend>Acesso ao sistema</legend>
 
-          <label for="nome">Nome completo</label>
-          <input type="text" id="nome" required minlength="3">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" required autocomplete="username">
 
-          <label for="cpf">CPF</label>
-          <input type="text" id="cpf" required pattern="\d{11}" maxlength="11"
-                 placeholder="Somente números: 12345678901"
-                 title="Digite os 11 números do CPF, sem pontos ou traço">
+          <label for="login-senha">Senha</label>
+          <input type="password" id="login-senha" required autocomplete="current-password">
 
-          <label for="nascimento">Data de nascimento</label>
-          <!-- O max (data de hoje) é definido pelo script.js -->
-          <input type="date" id="nascimento" required min="1900-01-01">
-
-          <label for="email">E-mail</label>
-          <input type="email" id="email" required placeholder="nome@exemplo.com">
-
-          <label for="telefone">Telefone</label>
-          <input type="tel" id="telefone" required pattern="\d{10,11}" maxlength="11"
-                 placeholder="DDD + número: 45999998888"
-                 title="Digite DDD + número, 10 ou 11 dígitos, sem espaços ou traço">
+          <span></span>
+          <label class="opcao">
+            <input type="checkbox" data-mostrar-senha="login-senha"> Mostrar senha
+          </label>
         </fieldset>
 
-        <fieldset>
-          <legend>Endereço</legend>
-
-          <label for="cep">CEP</label>
-          <input type="text" id="cep" required pattern="\d{8}" maxlength="8"
-                 placeholder="Somente números: 85810000"
-                 title="Digite os 8 números do CEP">
-
-          <label for="logradouro">Rua</label>
-          <input type="text" id="logradouro" required>
-
-          <label for="numero">Número</label>
-          <input type="number" id="numero" required min="1">
-
-          <label for="bairro">Bairro</label>
-          <input type="text" id="bairro" required>
-
-          <!-- Preenchidos apenas pelo ViaCEP -->
-          <label for="cidade">Cidade</label>
-          <input type="text" id="cidade" readonly>
-
-          <label for="uf">UF</label>
-          <input type="text" id="uf" readonly>
-        </fieldset>
-
-        <p id="msg-erro" class="erro"></p>
+        <p class="mensagem" data-mensagem role="alert"></p>
 
         <div class="botoes">
-          <button type="submit" id="btn-salvar">Salvar</button>
-          <button type="button" id="btn-cancelar" hidden>Cancelar edição</button>
+          <button type="submit" class="btn-primario">Entrar</button>
+          <a href="#/cadastro" class="btn-secundario">Criar conta</a>
         </div>
       </form>
     </section>
 
-    <!-- Listagem dos pacientes (Read e Delete) -->
-    <section id="secao-lista">
-      <h2>Pacientes cadastrados</h2>
+    <section>
+      <h2>Usuários de demonstração</h2>
+      <p>Todos usam a senha <strong data-senha-demo></strong>. O botão "Usar" preenche o formulário.</p>
+      <div class="tabela-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Perfil</th>
+              <th>Nome</th>
+              <th>E-mail</th>
+              <th><span class="visualmente-oculto">Ação</span></th>
+            </tr>
+          </thead>
+          <tbody data-usuarios-demo></tbody>
+        </table>
+      </div>
+    </section>
+  </template>
+
+  <!-- Cadastro de paciente (RF01, UC05): autocadastro e pela recepção -->
+  <template id="tpl-cadastro-paciente">
+    <section>
+      <h2 data-titulo>Criar conta</h2>
+      <p data-instrucao></p>
+
+      <form id="form-paciente">
+        <fieldset>
+          <legend>Dados do paciente</legend>
+
+          <label for="pac-nome">Nome completo</label>
+          <input type="text" id="pac-nome" required minlength="3" autocomplete="name">
+
+          <label for="pac-cpf">CPF</label>
+          <input type="text" id="pac-cpf" required pattern="\d{11}" maxlength="11"
+                 inputmode="numeric" placeholder="Somente números: 12345678901"
+                 data-msg-invalido="Valor inválido: digite os 11 números do CPF, sem pontos ou traço.">
+
+          <label for="pac-telefone">Telefone</label>
+          <input type="tel" id="pac-telefone" required pattern="\d{10,11}" maxlength="11"
+                 inputmode="numeric" placeholder="DDD + número: 45999998888"
+                 data-msg-invalido="Valor inválido: digite DDD + número, 10 ou 11 dígitos.">
+
+          <label for="pac-email">E-mail</label>
+          <input type="email" id="pac-email" required placeholder="nome@exemplo.com" autocomplete="email">
+        </fieldset>
+
+        <fieldset data-grupo-senha>
+          <legend>Senha de acesso</legend>
+
+          <label for="pac-senha">Senha</label>
+          <input type="password" id="pac-senha" required minlength="8" autocomplete="new-password"
+                 data-msg-invalido="A senha deve ter no mínimo 8 caracteres, com letras e números.">
+
+          <span></span>
+          <label class="opcao">
+            <input type="checkbox" data-mostrar-senha="pac-senha"> Mostrar senha
+          </label>
+
+          <span></span>
+          <p class="dica">Mínimo de 8 caracteres, com letras e números.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Política de privacidade</legend>
+
+          <details class="politica">
+            <summary>Ler a política de privacidade</summary>
+            <p>O MedClient coleta nome, CPF, telefone e e-mail para identificar o paciente,
+               agendar consultas e enviar comprovantes e lembretes.</p>
+            <p>Os dados são acessados apenas pelos funcionários da clínica que precisam deles
+               para o atendimento, conforme o perfil de cada um. Todo acesso é registrado.</p>
+            <p>O serviço de envio de mensagens recebe somente o nome e o contato do paciente,
+               nunca informações de saúde.</p>
+            <p>O paciente pode pedir, a qualquer momento, acesso, correção ou eliminação dos
+               seus dados, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
+          </details>
+
+          <label class="opcao aceite">
+            <input type="checkbox" id="pac-aceite" required
+                   data-msg-obrigatorio="É necessário aceitar a política de privacidade para concluir o cadastro.">
+            <span data-texto-aceite>Li e aceito a política de privacidade.</span>
+          </label>
+        </fieldset>
+
+        <p class="mensagem" data-mensagem role="alert"></p>
+
+        <div class="botoes">
+          <button type="submit" class="btn-primario">Cadastrar</button>
+          <button type="button" class="btn-secundario" data-cancelar>Cancelar</button>
+        </div>
+      </form>
+    </section>
+  </template>
+
+  <!-- Tela inicial: funções do perfil -->
+  <template id="tpl-inicio">
+    <section>
+      <h2 data-saudacao></h2>
+      <p data-perfil></p>
+      <div class="cartoes" data-funcoes></div>
+    </section>
+  </template>
+
+  <!-- Lista de pacientes (Recepcionista e Gestor) -->
+  <template id="tpl-pacientes">
+    <section>
+      <h2>Pacientes</h2>
+
+      <form id="form-busca" class="busca" role="search">
+        <label for="busca-paciente">Buscar por nome ou CPF</label>
+        <div class="busca-linha">
+          <input type="search" id="busca-paciente" placeholder="Ex.: Maria ou 01234567890">
+          <button type="submit" class="btn-primario">Buscar</button>
+        </div>
+      </form>
+
+      <div class="botoes">
+        <a href="#/pacientes/novo" class="btn-primario" data-novo-paciente>Novo paciente</a>
+      </div>
 
       <div class="tabela-container">
         <table>
@@ -92,24 +196,148 @@
               <th>Nome</th>
               <th>CPF</th>
               <th>Telefone</th>
-              <th>Cidade/UF</th>
-              <th>Ações</th>
+              <th>E-mail</th>
+              <th>Situação</th>
+              <th><span class="visualmente-oculto">Ações</span></th>
             </tr>
           </thead>
-          <tbody id="lista-pacientes">
-            <!-- Linhas geradas pelo JavaScript -->
-          </tbody>
+          <tbody data-lista></tbody>
         </table>
       </div>
-
-      <!-- Total e idade média, calculados pelo JavaScript -->
-      <p id="resumo" class="resumo"></p>
+      <p class="resumo" data-resumo></p>
     </section>
-  </main>
+  </template>
 
-  <footer>
-    <p>Programação Web — TADS, IFPR Cascavel</p>
-  </footer>
+  <!-- Dados do próprio paciente -->
+  <template id="tpl-meus-dados">
+    <section>
+      <h2>Meus dados</h2>
+      <dl class="dados" data-dados></dl>
+      <p class="dica">Para corrigir algum dado, procure a recepção da clínica.</p>
+    </section>
+  </template>
+
+  <!-- Definição de senha pelo link recebido (UC05 A1) -->
+  <template id="tpl-definir-senha">
+    <section>
+      <h2>Definir senha</h2>
+      <p data-instrucao></p>
+
+      <form id="form-definir-senha">
+        <fieldset>
+          <legend>Nova senha</legend>
+
+          <label for="nova-senha">Senha</label>
+          <input type="password" id="nova-senha" required minlength="8" autocomplete="new-password"
+                 data-msg-invalido="A senha deve ter no mínimo 8 caracteres, com letras e números.">
+
+          <span></span>
+          <label class="opcao">
+            <input type="checkbox" data-mostrar-senha="nova-senha"> Mostrar senha
+          </label>
+
+          <span></span>
+          <p class="dica">Mínimo de 8 caracteres, com letras e números.</p>
+        </fieldset>
+
+        <p class="mensagem" data-mensagem role="alert"></p>
+
+        <div class="botoes">
+          <button type="submit" class="btn-primario">Salvar senha</button>
+        </div>
+      </form>
+    </section>
+  </template>
+
+  <!-- Caixa de saída do Serviço de Mensagens (simulação) -->
+  <template id="tpl-mensagens">
+    <section>
+      <h2>Mensagens enviadas (simulação)</h2>
+      <p>Esta tela simula o Serviço de Mensagens: mostra cada e-mail ou SMS que o
+         MedClient enviaria aos pacientes. Os links funcionam como se o paciente
+         os abrisse no próprio celular.</p>
+      <div class="lista-mensagens" data-lista></div>
+    </section>
+  </template>
+
+  <!-- Acesso negado (RF08) -->
+  <template id="tpl-sem-permissao">
+    <section>
+      <h2>Acesso negado</h2>
+      <p class="mensagem erro">Você não tem permissão para esta operação.</p>
+      <div class="botoes">
+        <a href="#/inicio" class="btn-primario">Voltar ao início</a>
+      </div>
+    </section>
+  </template>
+
+  <!-- Agendar consulta (RF03, UC01): uma tela por passo -->
+  <template id="tpl-agendar">
+    <section>
+      <h2>Agendar consulta</h2>
+      <ol class="passos" data-passos aria-label="Etapas do agendamento"></ol>
+      <p class="mensagem" data-mensagem role="alert"></p>
+      <div data-conteudo></div>
+    </section>
+  </template>
+
+  <!-- Lista de consultas: "Minhas consultas" e consultas de um paciente -->
+  <template id="tpl-consultas">
+    <section>
+      <h2 data-titulo>Minhas consultas</h2>
+      <p data-subtitulo></p>
+      <div class="botoes" data-acoes></div>
+
+      <h3>Próximas consultas</h3>
+      <div class="lista-consultas" data-proximas></div>
+
+      <h3>Histórico</h3>
+      <div class="lista-consultas" data-historico></div>
+    </section>
+  </template>
+
+  <!-- Cancelar consulta (RF06, UC02) -->
+  <template id="tpl-cancelar">
+    <section>
+      <h2>Cancelar consulta</h2>
+      <p class="mensagem" data-mensagem role="alert"></p>
+      <div data-conteudo></div>
+    </section>
+  </template>
+
+  <!-- Remarcar para um horário vago (RF07): aberto pelo link da mensagem -->
+  <template id="tpl-remarcar">
+    <section>
+      <h2>Horário disponível</h2>
+      <p class="mensagem" data-mensagem role="alert"></p>
+      <div data-conteudo></div>
+    </section>
+  </template>
+
+  <!-- Painel do modo demonstração -->
+  <template id="tpl-painel-demonstracao">
+    <details>
+      <summary>Modo demonstração</summary>
+
+      <p>Data e hora do sistema: <strong data-relogio></strong> <span data-relogio-estado></span></p>
+
+      <div class="botoes">
+        <button type="button" class="btn-secundario" data-avancar="60">+1 hora</button>
+        <button type="button" class="btn-secundario" data-avancar="1440">+1 dia</button>
+        <button type="button" class="btn-secundario" data-horario-real>Voltar ao horário real</button>
+      </div>
+      <p class="dica">Avançar mais de 15 minutos encerra a sessão por inatividade (RNF05).</p>
+
+      <label class="opcao">
+        <input type="checkbox" data-falha-mensagens> Simular falha do Serviço de Mensagens
+      </label>
+
+      <div class="botoes">
+        <a href="#/mensagens" class="btn-secundario">Ver mensagens enviadas</a>
+        <button type="button" class="btn-perigo" data-restaurar>Restaurar dados de demonstração</button>
+      </div>
+    </details>
+  </template>
 
 </body>
 </html>

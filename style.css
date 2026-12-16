@@ -1,4 +1,13 @@
 /* =============================================================
+   MedClient — estilos
+   Mesma identidade visual da versão 1 (verde-azulado, cartões
+   brancos, formulário em Grid), ajustada ao SRS:
+   - RNF07: texto com no mínimo 16 px, contraste mínimo de 4,5:1 e
+     elementos clicáveis com no mínimo 44 × 44 px
+   - RNF10: nenhuma rolagem horizontal em telas de 360 px
+   ============================================================= */
+
+/* =============================================================
    1. RESET E BASE
    ============================================================= */
 * {
@@ -7,44 +16,138 @@
   box-sizing: border-box;
 }
 
+:root {
+  --verde: #0f766e;
+  --verde-escuro: #115e59;
+  --azul: #1d4ed8;
+  --azul-escuro: #1e40af;
+  --vermelho: #b91c1c;
+  --vermelho-escuro: #991b1b;
+  --ambar: #92400e;
+  --texto: #1f2937;
+  --texto-suave: #4b5563;
+  --fundo: #f0f4f5;
+  --borda: #c3ccd0;
+  --branco: #ffffff;
+}
+
+html {
+  font-size: 100%; /* 16 px: o mínimo do RNF07 */
+}
+
 body {
   font-family: system-ui, sans-serif;
-  background-color: #f0f4f5;
-  color: #333;
+  background-color: var(--fundo);
+  color: var(--texto);
   line-height: 1.5;
 }
 
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* =============================================================
-   2. CABEÇALHO E RODAPÉ
+   2. CABEÇALHO, MENU, AVISO E RODAPÉ
    ============================================================= */
 header {
-  background-color: #0f766e;
-  color: #ffffff;
+  background-color: var(--verde);
+  color: var(--branco);
   text-align: center;
   padding: 1.5rem 1rem;
 }
 
+nav {
+  background-color: var(--verde-escuro);
+}
+
+.menu-conteudo {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.menu-conteudo a,
+.menu-conteudo button {
+  color: var(--branco);
+  background: none;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.menu-conteudo a:hover,
+.menu-conteudo button:hover {
+  border-color: var(--branco);
+}
+
+.menu-conteudo a[aria-current="page"] {
+  background-color: var(--branco);
+  color: var(--verde-escuro);
+  font-weight: 600;
+}
+
+.menu-usuario {
+  margin-left: auto;
+  color: var(--branco);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+#aviso {
+  max-width: 900px;
+  margin: 1rem auto 0;
+  padding: 0 1rem;
+}
+
+#aviso:empty {
+  display: none;
+}
+
 footer {
   text-align: center;
-  color: #777;
-  font-size: 0.85rem;
+  color: var(--texto-suave);
   padding: 2rem 1rem;
 }
 
 /* =============================================================
-   3. ÁREA PRINCIPAL
+   3. ÁREA PRINCIPAL E CARTÕES
    ============================================================= */
-main {
+main,
+#painel-demonstracao {
   max-width: 900px;
-  margin: 2rem auto;
+  margin: 1.5rem auto;
   padding: 0 1rem;
+}
+
+main {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.5rem;
+}
+
+main:focus {
+  outline: none;
 }
 
 section {
-  background-color: #ffffff;
+  background-color: var(--branco);
   padding: 1.5rem;
   border-radius: 8px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
@@ -52,16 +155,19 @@ section {
 
 h2 {
   margin-bottom: 1rem;
-  color: #0f766e;
+  color: var(--verde);
+}
+
+section > p {
+  margin-bottom: 1rem;
 }
 
 /* =============================================================
-   4. FORMULÁRIO
-   Grid com 2 colunas: rótulo à esquerda, campo à direita.
-   A 1ª coluna tem largura fixa para alinhar os dois fieldsets.
+   4. FORMULÁRIOS
+   Grid com 2 colunas: rótulo à esquerda, campo à direita
    ============================================================= */
 fieldset {
-  border: 1px solid #d0d7d9;
+  border: 1px solid var(--borda);
   border-radius: 6px;
   padding: 1rem;
   margin-bottom: 1rem;
@@ -77,162 +183,561 @@ legend {
 }
 
 label {
-  font-size: 0.9rem;
   font-weight: 600;
 }
 
-input {
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="search"],
+select {
   padding: 0.6rem;
-  border: 1px solid #ccc;
+  min-height: 44px;
+  border: 1px solid #8a969c;
   border-radius: 4px;
   font-size: 1rem;
+  width: 100%;
 }
 
-input:focus {
-  outline: none;
-  border-color: #0f766e;
+input:focus,
+select:focus,
+summary:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
 }
 
-/* Borda vermelha só depois que o usuário interagiu com o campo */
 input:user-invalid {
-  border-color: #dc2626;
+  border-color: var(--vermelho);
 }
 
-/* Campos preenchidos pelo ViaCEP (cidade e UF) */
-input[readonly] {
-  background-color: #eef1f2;
-  color: #555;
+input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--verde);
+  flex-shrink: 0;
 }
 
-.erro {
-  color: #dc2626;
-  font-size: 0.9rem;
-  min-height: 1.2rem;
-  margin-bottom: 0.5rem;
+/* Caixa de seleção com texto: a área clicável inteira tem 44 px */
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.aceite {
+  grid-column: 1 / -1;
+  font-weight: 600;
+}
+
+.dica {
+  color: var(--texto-suave);
+}
+
+.politica {
+  grid-column: 1 / -1;
+  border: 1px solid var(--borda);
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+}
+
+.politica summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--verde);
+}
+
+.politica p {
+  margin: 0.5rem 0;
+}
+
+/* Mensagens de erro, sucesso e alerta */
+.mensagem:empty {
+  display: none;
+}
+
+.mensagem {
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  border-left: 6px solid;
+}
+
+.mensagem.erro {
+  background-color: #fef2f2;
+  border-color: var(--vermelho);
+  color: var(--vermelho-escuro);
+}
+
+.mensagem.sucesso {
+  background-color: #f0fdf4;
+  border-color: #15803d;
+  color: #14532d;
+}
+
+.mensagem.alerta {
+  background-color: #fffbeb;
+  border-color: #d97706;
+  color: var(--ambar);
+}
+
+/* Busca */
+.busca {
+  margin-bottom: 1rem;
+}
+
+.busca-linha {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
 }
 
 /* =============================================================
    5. BOTÕES
-   Cores diferentes para cada ação + feedback no :hover
+   Todos com no mínimo 44 × 44 px (RNF07). Links com aparência de
+   botão usam as mesmas classes.
    ============================================================= */
 .botoes {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
+  margin-bottom: 1rem;
 }
 
-button {
+button,
+.btn-primario,
+.btn-secundario,
+.btn-perigo {
+  min-height: 44px;
+  min-width: 44px;
   padding: 0.6rem 1.2rem;
-  border: none;
   border-radius: 4px;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: background-color 0.2s;
 }
 
-#btn-salvar {
-  background-color: #0f766e;
-  color: #ffffff;
+.btn-primario {
+  background-color: var(--verde);
+  color: var(--branco);
+  border: 2px solid var(--verde);
 }
 
-#btn-salvar:hover {
-  background-color: #115e59;
+.btn-primario:hover {
+  background-color: var(--verde-escuro);
 }
 
-#btn-cancelar {
-  background-color: #e5e7eb;
-  color: #333;
+.btn-secundario {
+  background-color: var(--branco);
+  color: var(--verde-escuro);
+  border: 2px solid var(--verde);
 }
 
-#btn-cancelar:hover {
-  background-color: #d1d5db;
+.btn-secundario:hover {
+  background-color: #e6f2f1;
 }
 
-/* Botões gerados pelo JavaScript em cada linha da tabela */
-.btn-editar {
-  background-color: #2563eb;
-  color: #ffffff;
-  padding: 0.35rem 0.8rem;
-  font-size: 0.85rem;
+.btn-perigo {
+  background-color: var(--vermelho);
+  color: var(--branco);
+  border: 2px solid var(--vermelho);
 }
 
-.btn-editar:hover {
-  background-color: #1d4ed8;
+.btn-perigo:hover {
+  background-color: var(--vermelho-escuro);
 }
 
-.btn-excluir {
-  background-color: #dc2626;
-  color: #ffffff;
-  padding: 0.35rem 0.8rem;
-  font-size: 0.85rem;
-}
-
-.btn-excluir:hover {
-  background-color: #b91c1c;
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 /* =============================================================
-   6. TABELA
+   6. TABELAS
    ============================================================= */
-
-/* Permite rolar a tabela na horizontal em telas pequenas */
-.tabela-container {
-  overflow-x: auto;
-}
-
 table {
   width: 100%;
   border-collapse: collapse;
 }
 
-th, td {
+th,
+td {
   padding: 0.75rem;
   text-align: left;
   border-bottom: 1px solid #e5e7eb;
-  white-space: nowrap;
 }
 
 th {
-  background-color: #f0f4f5;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  color: #555;
+  background-color: var(--fundo);
+  color: var(--texto-suave);
 }
 
 tbody tr:hover {
   background-color: #f8fafa;
 }
 
-/* Linha mostrada quando não há pacientes */
 .vazio {
   text-align: center;
-  color: #777;
+  color: var(--texto-suave);
   font-style: italic;
 }
 
-/* Total de pacientes e idade média */
 .resumo {
   margin-top: 1rem;
-  font-size: 0.9rem;
-  color: #555;
+  color: var(--texto-suave);
 }
 
-/* Agrupa os botões de ação na mesma célula */
-.acoes {
-  display: flex;
-  gap: 0.5rem;
+.etiqueta {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  background-color: #e6f2f1;
+  color: var(--verde-escuro);
+}
+
+.etiqueta.pendente {
+  background-color: #fffbeb;
+  color: var(--ambar);
+}
+
+.etiqueta.falha {
+  background-color: #fef2f2;
+  color: var(--vermelho-escuro);
 }
 
 /* =============================================================
-   7. RESPONSIVIDADE
-   Em telas estreitas, rótulo e campo ficam empilhados
+   7. TELA INICIAL: CARTÕES DAS FUNÇÕES
+   ============================================================= */
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.cartao {
+  display: block;
+  border: 2px solid var(--borda);
+  border-radius: 8px;
+  padding: 1rem;
+  color: var(--texto);
+  text-decoration: none;
+  min-height: 44px;
+}
+
+a.cartao:hover {
+  border-color: var(--verde);
+  background-color: #f8fafa;
+}
+
+.cartao strong {
+  display: block;
+  color: var(--verde);
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+}
+
+.cartao.indisponivel {
+  background-color: var(--fundo);
+  color: var(--texto-suave);
+}
+
+.cartao.indisponivel strong {
+  color: var(--texto-suave);
+}
+
+/* =============================================================
+   8. DADOS DO PACIENTE E MENSAGENS
+   ============================================================= */
+.dados {
+  display: grid;
+  grid-template-columns: 14rem 1fr;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.dados dt {
+  font-weight: 600;
+}
+
+.lista-mensagens {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cartao-mensagem {
+  border: 1px solid var(--borda);
+  border-left: 6px solid var(--verde);
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.cartao-mensagem.falhou {
+  border-left-color: var(--vermelho);
+}
+
+.cartao-mensagem header {
+  background: none;
+  color: var(--texto);
+  text-align: left;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.cartao-mensagem h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.cartao-mensagem p {
+  margin-bottom: 0.75rem;
+}
+
+/* =============================================================
+   8b. AGENDAMENTO E CONSULTAS
+   ============================================================= */
+h3 {
+  color: var(--verde-escuro);
+  margin: 1.25rem 0 0.75rem;
+}
+
+.destaque {
+  font-weight: 600;
+}
+
+/* Indicador de passos do agendamento */
+.passos {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  counter-reset: passo;
+}
+
+.passos li {
+  counter-increment: passo;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  border: 2px solid var(--borda);
+  color: var(--texto-suave);
+}
+
+.passos li::before {
+  content: counter(passo) ". ";
+}
+
+.passos li.feito {
+  border-color: var(--verde);
+  color: var(--verde-escuro);
+}
+
+.passos li[aria-current="step"] {
+  background-color: var(--verde);
+  border-color: var(--verde);
+  color: var(--branco);
+  font-weight: 600;
+}
+
+select {
+  background-color: var(--branco);
+}
+
+textarea {
+  padding: 0.6rem;
+  border: 1px solid #8a969c;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: inherit;
+  width: 100%;
+}
+
+input[type="radio"] {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--verde);
+  flex-shrink: 0;
+}
+
+/* Fieldset com os itens um embaixo do outro */
+fieldset.uma-coluna {
+  grid-template-columns: 1fr;
+}
+
+/* Horários livres agrupados por dia */
+.dia {
+  margin-bottom: 1rem;
+}
+
+.dia h3 {
+  margin-top: 0.5rem;
+}
+
+/* "quarta-feira" vira "Quarta-feira" (só a primeira letra) */
+.dia h3::first-letter {
+  text-transform: uppercase;
+}
+
+.horarios {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 0.5rem;
+}
+
+/* Cartões de consulta e de paciente encontrado */
+.lista-consultas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.cartao-consulta {
+  border: 1px solid var(--borda);
+  border-left: 6px solid var(--verde);
+  border-radius: 6px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: flex-start;
+}
+
+.cartao-topo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+}
+
+.cartao-topo strong::first-letter {
+  text-transform: uppercase;
+}
+
+.etiqueta.neutra {
+  background-color: #eef1f2;
+  color: var(--texto-suave);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lista-simples {
+  margin: 0 0 1rem 1.5rem;
+}
+
+.lista-simples li::first-letter {
+  text-transform: uppercase;
+}
+
+/* =============================================================
+   9. PAINEL DO MODO DEMONSTRAÇÃO
+   ============================================================= */
+#painel-demonstracao details {
+  background-color: #fffbeb;
+  border: 2px dashed #d97706;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+}
+
+#painel-demonstracao summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  color: var(--ambar);
+  cursor: pointer;
+}
+
+#painel-demonstracao p,
+#painel-demonstracao .opcao {
+  margin-bottom: 0.75rem;
+}
+
+/* =============================================================
+   10. RESPONSIVIDADE (RNF10)
+   Em telas estreitas: campos empilhados e cada linha das tabelas
+   vira um cartão, sem rolagem horizontal.
    ============================================================= */
 @media (max-width: 600px) {
-  fieldset {
+  fieldset,
+  .dados {
     grid-template-columns: 1fr;
   }
 
-  .botoes {
+  fieldset > span:empty {
+    display: none;
+  }
+
+  .busca-linha {
     flex-direction: column;
+  }
+
+  .botoes > * {
+    flex: 1 1 100%;
+  }
+
+  .menu-usuario {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  /* Tabela em formato de cartões */
+  table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+    width: 100%;
+  }
+
+  tbody tr {
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem 0;
+  }
+
+  td {
+    border-bottom: none;
+    padding: 0.35rem 0.75rem;
+    overflow-wrap: anywhere;
+  }
+
+  /* O rótulo de cada célula vem do atributo data-label */
+  td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-weight: 600;
+    color: var(--texto-suave);
   }
 }
