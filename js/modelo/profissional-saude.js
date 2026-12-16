@@ -6,6 +6,7 @@
 
 import { UsuarioInterno } from './usuario-interno.js';
 import { HorarioAtendimento, paraMinutos } from './horario-atendimento.js';
+import { ehFeriado, fechamentoAntecipado } from '../servicos/calendario.js';
 
 // Funcionamento da clínica (SRS, seção 2.4)
 export const DIAS_FUNCIONAMENTO = [1, 2, 3, 4, 5]; // segunda a sexta
@@ -24,12 +25,25 @@ export class ProfissionalSaude extends UsuarioInterno {
   }
 
   // O profissional atende neste horário e ainda não tem consulta nele?
+  // Em feriados, a clínica não atende; em dias de expediente reduzido,
+  // a consulta precisa terminar até o fechamento antecipado.
   verificarDisponibilidade(dataHora, consultas) {
-    const atendeNoHorario = this.horarios.some((horario) => horario.contem(dataHora));
+    if (ehFeriado(dataHora)) {
+      return false;
+    }
+    const horario = this.horarios.find((h) => h.contem(dataHora));
+    if (!horario) {
+      return false;
+    }
+    const fechamento = fechamentoAntecipado(dataHora);
+    const fimDaConsulta = dataHora.getHours() * 60 + dataHora.getMinutes() + horario.duracaoConsultaMin;
+    if (fechamento !== null && fimDaConsulta > paraMinutos(fechamento)) {
+      return false;
+    }
     const ocupado = consultas.some((consulta) =>
       consulta.profissionalId === this.id && consulta.ocupaHorario() && consulta.eNoHorario(dataHora)
     );
-    return atendeNoHorario && !ocupado;
+    return !ocupado;
   }
 
   adicionarHorario(diaSemana, inicio, fim) {
