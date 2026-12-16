@@ -43,10 +43,10 @@ Este roteiro mostra, passo a passo, as principais funções do sistema. Cada dem
 
 ### Antes de começar
 
-- **Onde fica o painel "Modo demonstração":** no fim de todas as telas, logo acima do rodapé, há uma faixa amarela com borda tracejada e o título **"Modo demonstração"**. Ela abre fechada: clique no título para ver o que tem dentro, incluindo o botão **"Ver mensagens enviadas"**.
+- **Onde fica o painel "Modo demonstração":** no fim de todas as telas, logo acima do rodapé, há uma faixa amarela com borda tracejada e o título **"▸ Modo demonstração (clique para abrir)"**. O painel sempre começa **fechado**: clique no título para abri-lo. Lá dentro estão o relógio simulado e os botões **"Ver mensagens enviadas"** e **"Restaurar dados de demonstração"**.
 - **Como entrar com um usuário:** na tela "Entrar", a tabela "Usuários de demonstração" tem um botão **"Usar"** em cada linha. Ele preenche o e-mail e a senha; depois, basta clicar em **"Entrar"**.
 - **Como trocar de usuário:** clique em **"Sair"**, no canto direito do menu verde.
-- **Como recomeçar do zero:** no "Modo demonstração", o botão **"Restaurar dados de demonstração"** apaga tudo o que foi feito e recria as consultas de exemplo, com datas a partir de hoje. Use-o depois da demonstração 3, que muda as consultas de Maria e de João.
+- **Como recomeçar do zero:** no fim da página, abra o painel "Modo demonstração". O botão **"Restaurar dados de demonstração"** apaga tudo o que foi feito e recria as consultas de exemplo, com datas a partir de hoje. Use-o depois da demonstração 3, que muda as consultas de Maria e de João.
 
 As consultas de exemplo são marcadas para a **próxima segunda-feira** e a **terça-feira seguinte**, contadas a partir do dia em que o sistema foi aberto pela primeira vez (ou em que os dados foram restaurados).
 
@@ -62,7 +62,7 @@ As consultas de exemplo são marcadas para a **próxima segunda-feira** e a **te
 **O que observar:**
 - A mensagem "Consulta agendada com sucesso" e o comprovante, com o consultório escolhido pelo sistema e o número de protocolo.
 - No menu, em **"Minhas consultas"**, a nova consulta aparece em "Próximas consultas".
-- No "Modo demonstração" → **"Ver mensagens enviadas"**, está o comprovante enviado a Maria. Ele traz data, horário e consultório, mas não a especialidade nem o profissional: o SRS proíbe enviar informações de saúde.
+- No fim da página, clique no título **"Modo demonstração"** para abrir o painel e, depois, em **"Ver mensagens enviadas"**: lá está o comprovante enviado a Maria. Ele traz data, horário e consultório, mas não a especialidade nem o profissional: o SRS proíbe enviar informações de saúde.
 
 ### Demonstração 2: horário retirado porque os consultórios estão lotados (UC01 E4)
 
@@ -89,8 +89,8 @@ Maria tem Clínica Geral na próxima segunda, às 07:00. João tem Clínica Gera
 
 **Parte B: João recebe a vaga e aceita**
 
-5. Clique em **"Sair"**.
-6. No "Modo demonstração", clique em **"Ver mensagens enviadas"**. Essa tela simula as caixas de e-mail dos pacientes e não exige login.
+5. Clique em **"Sair"** para desconectar Maria.
+6. No fim da página, clique no título **"Modo demonstração"** para abrir o painel e, depois, clique em **"Ver mensagens enviadas"**. Essa tela simula as caixas de e-mail dos pacientes e não exige login.
 7. Procure a mensagem **"Para: João Souza"**, com o assunto **"horário disponível para antecipar sua consulta"**, e clique no botão **"Ver horário disponível"**. Isso simula João abrindo o link no celular.
 8. A tela mostra o horário que abriu e a consulta atual de João. Clique em **"Remarcar para este horário"**.
 
@@ -101,7 +101,7 @@ Maria tem Clínica Geral na próxima segunda, às 07:00. João tem Clínica Gera
 **O que observar:**
 - Em "Próximas consultas": a nova consulta de João, na **segunda-feira às 07:00**, com a nota "Antecipada a partir da consulta de terça-feira...".
 - Em "Histórico": a consulta de **terça-feira às 10:00**, com status "Cancelada" e a nota "Remarcada para segunda-feira...".
-- Em "Ver mensagens enviadas": a confirmação da remarcação enviada a João.
+- No painel "Modo demonstração" → **"Ver mensagens enviadas"**: a confirmação da remarcação enviada a João.
 
 ### Demonstração 4: a recepção agenda, cadastra e cancela
 
@@ -121,7 +121,7 @@ Maria tem Clínica Geral na próxima segunda, às 07:00. João tem Clínica Gera
 3. Aparece "Nenhum paciente encontrado." Clique em **"Cadastrar paciente"**.
 4. Preencha nome, CPF (11 números), telefone (DDD + número) e e-mail, marque **"O paciente leu e aceitou a política de privacidade"** e clique em **"Cadastrar"**.
 
-**O que observar:** o sistema volta sozinho para o agendamento, já com Carlos Teste escolhido. Em "Ver mensagens enviadas", está o e-mail para Carlos definir a própria senha.
+**O que observar:** o sistema volta sozinho para o agendamento, já com Carlos Teste escolhido. No painel "Modo demonstração" → **"Ver mensagens enviadas"**, está o e-mail para Carlos definir a própria senha.
 
 **Parte C: cancelar por iniciativa da clínica (UC02 A2)**
 
@@ -131,7 +131,7 @@ Maria tem Clínica Geral na próxima segunda, às 07:00. João tem Clínica Gera
 4. Clique em **"Confirmar cancelamento"** sem escrever o motivo.
 5. Aparece "Informe o motivo do cancelamento." Escreva um motivo, por exemplo **"Consulta marcada por engano"**, e clique de novo em **"Confirmar cancelamento"**.
 
-**O que observar:** em "Ver mensagens enviadas", a mensagem de cancelamento para Rosa traz o motivo informado.
+**O que observar:** no painel "Modo demonstração" → **"Ver mensagens enviadas"**, a mensagem de cancelamento para Rosa traz o motivo informado.
 
 ### Demonstração 5: retomar um agendamento interrompido (UC01 A3)
 
@@ -157,12 +157,12 @@ Maria tem Clínica Geral na próxima segunda, às 07:00. João tem Clínica Gera
 1. Na tela "Entrar", digite `maria.santos@email.demo` e uma senha errada, e clique em **"Entrar"** 5 vezes.
 2. Na quinta vez, aparece "Conta bloqueada por 15 minutos após 5 tentativas inválidas".
 3. Mesmo com a senha certa (`demo1234`), o acesso continua bloqueado.
-4. No "Modo demonstração", clique em **"+1 hora"**. Agora a senha certa funciona.
+4. No fim da página, abra o painel **"Modo demonstração"** (clique no título) e clique em **"+1 hora"**. Agora a senha certa funciona.
 
 **Sessão encerrada por inatividade**
 
 1. Entre com qualquer usuário.
-2. No "Modo demonstração", clique em **"+1 hora"**. Isso simula uma hora sem nenhuma atividade.
+2. No fim da página, abra o painel **"Modo demonstração"** (clique no título) e clique em **"+1 hora"**. Isso simula uma hora sem nenhuma atividade.
 
 **O que observar:** o sistema volta à tela "Entrar" com a mensagem "Sua sessão expirou. Entre novamente." No fim, clique em **"Voltar ao horário real"**.
 
