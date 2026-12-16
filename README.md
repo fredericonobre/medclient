@@ -39,17 +39,143 @@ Os demais profissionais seguem o padrão `nome.sobrenome@medclient.demo`. Todos 
 
 ## Roteiro de demonstração
 
-Os dados de demonstração já trazem consultas, com datas calculadas a partir do dia em que o sistema é aberto:
+Este roteiro mostra, passo a passo, as principais funções do sistema. Cada demonstração pode ser feita sozinha, em qualquer ordem.
 
-1. **Agendar (UC01):** entre como **Maria** → "Agendar consulta" → escolha a especialidade → escolha o horário → confirme. O comprovante aparece na tela e em "Mensagens enviadas".
-2. **Consultórios lotados (UC01 E4):** na próxima segunda-feira, às 07:00, os cinco consultórios estão ocupados. Ao agendar Pediatria, esse horário não aparece para a Dra. Juliana Mendes, que atende a partir das 07:00.
-3. **Cancelar e reaproveitar a vaga (UC02 e RF07):** como **Maria**, em "Minhas consultas", cancele a consulta de segunda às 07:00 (Clínica Geral). O sistema mostra os próximos horários livres, e **João**, que tem Clínica Geral na terça, recebe uma mensagem com a vaga. Em "Mensagens enviadas", abra o link "Ver horário disponível" e aceite: a consulta de João é antecipada, e a original fica no histórico como remarcada.
-4. **Recepção (UC01 A1 e A2, UC02 A2):** entre como **Sandra**, use "Pacientes" → "Agendar" para agendar em nome de um paciente, ou cancele uma consulta por "Iniciativa da clínica", com motivo obrigatório.
-5. **Retomar o agendamento (UC01 A3, RNF09):** comece um agendamento, vá para outra tela e volte a "Agendar consulta": o sistema oferece "Continuar de onde parei".
+### Antes de começar
+
+- **Onde fica o painel "Modo demonstração":** no fim de todas as telas, logo acima do rodapé, há uma faixa amarela com borda tracejada e o título **"Modo demonstração"**. Ela abre fechada: clique no título para ver o que tem dentro, incluindo o botão **"Ver mensagens enviadas"**.
+- **Como entrar com um usuário:** na tela "Entrar", a tabela "Usuários de demonstração" tem um botão **"Usar"** em cada linha. Ele preenche o e-mail e a senha; depois, basta clicar em **"Entrar"**.
+- **Como trocar de usuário:** clique em **"Sair"**, no canto direito do menu verde.
+- **Como recomeçar do zero:** no "Modo demonstração", o botão **"Restaurar dados de demonstração"** apaga tudo o que foi feito e recria as consultas de exemplo, com datas a partir de hoje. Use-o depois da demonstração 3, que muda as consultas de Maria e de João.
+
+As consultas de exemplo são marcadas para a **próxima segunda-feira** e a **terça-feira seguinte**, contadas a partir do dia em que o sistema foi aberto pela primeira vez (ou em que os dados foram restaurados).
+
+### Demonstração 1: agendar uma consulta (UC01)
+
+1. Entre como **Maria Santos**.
+2. No menu verde, clique em **"Agendar consulta"**.
+3. Em "Especialidade", escolha **Cardiologia**. Deixe "Profissional" em **"Qualquer profissional da especialidade"**.
+4. Clique em **"Ver horários"**. Os horários livres aparecem agrupados por dia, 5 dias por vez; o botão **"Ver mais datas"** mostra os próximos.
+5. Clique em qualquer horário.
+6. Confira o resumo e clique em **"Confirmar agendamento"**.
+
+**O que observar:**
+- A mensagem "Consulta agendada com sucesso" e o comprovante, com o consultório escolhido pelo sistema e o número de protocolo.
+- No menu, em **"Minhas consultas"**, a nova consulta aparece em "Próximas consultas".
+- No "Modo demonstração" → **"Ver mensagens enviadas"**, está o comprovante enviado a Maria. Ele traz data, horário e consultório, mas não a especialidade nem o profissional: o SRS proíbe enviar informações de saúde.
+
+### Demonstração 2: horário retirado porque os consultórios estão lotados (UC01 E4)
+
+Na próxima segunda-feira, às 07:00, os cinco consultórios já estão ocupados por consultas de exemplo. A pediatra Juliana Mendes atende nesse dia a partir das 07:00, mas não há consultório livre para ela nesse horário.
+
+1. Entre como **Maria Santos** e clique em **"Agendar consulta"**.
+2. Em "Especialidade", escolha **Pediatria**. Em "Profissional", escolha **Juliana Mendes**.
+3. Clique em **"Ver horários"** e procure a próxima segunda-feira. Se ela não aparecer, clique em **"Ver mais datas"**.
+
+**O que observar:** na segunda-feira, a lista começa às **07:30**. O horário das 07:00 não é oferecido.
+
+### Demonstração 3: cancelar e reaproveitar a vaga (UC02 e RF07)
+
+Maria tem Clínica Geral na próxima segunda, às 07:00. João tem Clínica Geral na terça seguinte, às 10:00. Quando Maria cancela, o sistema oferece a vaga a João, que pode antecipar a consulta.
+
+**Parte A: Maria cancela**
+
+1. Entre como **Maria Santos**.
+2. No menu, clique em **"Minhas consultas"**.
+3. Na consulta de **segunda-feira, 07:00 (Clínica Geral)**, clique em **"Cancelar consulta"**.
+4. Confira os dados e clique em **"Confirmar cancelamento"**.
+
+**O que observar:** a mensagem "Consulta cancelada com sucesso" e a lista dos próximos horários livres com o mesmo profissional.
+
+**Parte B: João recebe a vaga e aceita**
+
+5. Clique em **"Sair"**.
+6. No "Modo demonstração", clique em **"Ver mensagens enviadas"**. Essa tela simula as caixas de e-mail dos pacientes e não exige login.
+7. Procure a mensagem **"Para: João Souza"**, com o assunto **"horário disponível para antecipar sua consulta"**, e clique no botão **"Ver horário disponível"**. Isso simula João abrindo o link no celular.
+8. A tela mostra o horário que abriu e a consulta atual de João. Clique em **"Remarcar para este horário"**.
+
+**Parte C: conferir o resultado**
+
+9. Entre como **João Souza** e clique em **"Minhas consultas"**.
+
+**O que observar:**
+- Em "Próximas consultas": a nova consulta de João, na **segunda-feira às 07:00**, com a nota "Antecipada a partir da consulta de terça-feira...".
+- Em "Histórico": a consulta de **terça-feira às 10:00**, com status "Cancelada" e a nota "Remarcada para segunda-feira...".
+- Em "Ver mensagens enviadas": a confirmação da remarcação enviada a João.
+
+### Demonstração 4: a recepção agenda, cadastra e cancela
+
+**Parte A: agendar em nome de um paciente (UC01 A1)**
+
+1. Entre como **Sandra Oliveira** (Recepcionista).
+2. No menu, clique em **"Pacientes"**.
+3. Na linha de **Rosa Batista**, clique em **"Agendar"**.
+4. Repita os passos 3 a 6 da demonstração 1.
+
+**O que observar:** o agendamento tem 4 etapas, e a primeira, "Paciente", já aparece concluída. O nome de Rosa aparece em todas as etapas.
+
+**Parte B: paciente ainda não cadastrado (UC01 A2)**
+
+1. Como Sandra, clique em **"Agendar consulta"** no menu.
+2. Em "Nome ou CPF do paciente", digite **Carlos Teste** e clique em **"Buscar"**.
+3. Aparece "Nenhum paciente encontrado." Clique em **"Cadastrar paciente"**.
+4. Preencha nome, CPF (11 números), telefone (DDD + número) e e-mail, marque **"O paciente leu e aceitou a política de privacidade"** e clique em **"Cadastrar"**.
+
+**O que observar:** o sistema volta sozinho para o agendamento, já com Carlos Teste escolhido. Em "Ver mensagens enviadas", está o e-mail para Carlos definir a própria senha.
+
+**Parte C: cancelar por iniciativa da clínica (UC02 A2)**
+
+1. Como Sandra, clique em **"Pacientes"** e, na linha de **Rosa Batista**, clique em **"Consultas"**.
+2. Na consulta agendada na Parte A, clique em **"Cancelar consulta"**.
+3. Em "Quem pede o cancelamento?", marque **"Iniciativa da clínica"**.
+4. Clique em **"Confirmar cancelamento"** sem escrever o motivo.
+5. Aparece "Informe o motivo do cancelamento." Escreva um motivo, por exemplo **"Consulta marcada por engano"**, e clique de novo em **"Confirmar cancelamento"**.
+
+**O que observar:** em "Ver mensagens enviadas", a mensagem de cancelamento para Rosa traz o motivo informado.
+
+### Demonstração 5: retomar um agendamento interrompido (UC01 A3)
+
+1. Entre como **Maria Santos** e clique em **"Agendar consulta"**.
+2. Escolha uma especialidade e clique em **"Ver horários"**, mas não escolha nenhum horário.
+3. No menu, clique em **"Início"**.
+4. Clique de novo em **"Agendar consulta"**.
+
+**O que observar:** aparece "Você tem um agendamento não concluído", com os botões **"Continuar de onde parei"**, que volta à lista de horários, e **"Começar de novo"**. As escolhas ficam guardadas por 30 minutos.
+
+### Demonstração 6: feriados e expediente reduzido
+
+1. Entre como **Maria Santos** e clique em **"Agendar consulta"**.
+2. Escolha **Enfermagem** e clique em **"Ver horários"**.
+3. Clique em **"Ver mais datas"** até chegar ao fim de dezembro.
+
+**O que observar** (funciona enquanto o fim de dezembro estiver dentro dos próximos 60 dias): no dia **25/12** (Natal) não há horários. Em **24/12** e **31/12**, o último horário é **12:30**, porque a clínica fecha às 13h.
+
+### Demonstração 7: segurança do acesso (RNF05)
+
+**Bloqueio por tentativas inválidas**
+
+1. Na tela "Entrar", digite `maria.santos@email.demo` e uma senha errada, e clique em **"Entrar"** 5 vezes.
+2. Na quinta vez, aparece "Conta bloqueada por 15 minutos após 5 tentativas inválidas".
+3. Mesmo com a senha certa (`demo1234`), o acesso continua bloqueado.
+4. No "Modo demonstração", clique em **"+1 hora"**. Agora a senha certa funciona.
+
+**Sessão encerrada por inatividade**
+
+1. Entre com qualquer usuário.
+2. No "Modo demonstração", clique em **"+1 hora"**. Isso simula uma hora sem nenhuma atividade.
+
+**O que observar:** o sistema volta à tela "Entrar" com a mensagem "Sua sessão expirou. Entre novamente." No fim, clique em **"Voltar ao horário real"**.
+
+### Demonstração 8: permissões por perfil (RF08)
+
+1. Entre como **Maria Santos**. O menu mostra apenas "Início", "Agendar consulta", "Minhas consultas" e "Meus dados".
+2. Na barra de endereço do navegador, troque o final do endereço por `#/pacientes` e aperte Enter.
+
+**O que observar:** aparece "Você não tem permissão para esta operação." Cada perfil (Paciente, Recepcionista, Profissional de saúde e Gestor) vê apenas as suas funções.
 
 ## Modo demonstração
 
-Um painel no fim da página reúne as ferramentas para demonstrar e testar o sistema:
+Um painel no fim de todas as telas (a faixa amarela tracejada, que abre ao clicar no título) reúne as ferramentas para demonstrar e testar o sistema:
 
 - **Relógio simulado:** avança a data e a hora do sistema em 1 hora ou 1 dia. Permite testar, sem esperar, o bloqueio de 15 minutos, a expiração da sessão e, na versão 2.1, os lembretes de consulta.
 - **Simular falha do Serviço de Mensagens:** faz todo envio falhar, para testar os fluxos de exceção (UC05 E5, UC01 E5, UC02 E4).
@@ -72,7 +198,7 @@ O SRS prevê um serviço externo de e-mail e SMS. Nesta versão, o envio é simu
 |---|---|
 | RF01 / UC05 | Autocadastro com senha; cadastro pela Recepcionista sem senha, com link de definição de senha enviado por mensagem; aceite da política de privacidade registrado com data e hora; CPF único |
 | RF02 / UC06 | Login por e-mail e senha; sessão por perfil; saída pelo botão "Sair" |
-| RF03 / UC01 | Agendamento pelo paciente ou pela Recepcionista, em no máximo 4 telas: especialidade (e, se quiser, profissional), data e horário, resumo e comprovante. Horários exibidos dentro do funcionamento da clínica (segunda a sexta, 07h às 19h), em consultas de 30 minutos |
+| RF03 / UC01 | Agendamento pelo paciente ou pela Recepcionista, em no máximo 4 telas: especialidade (e, se quiser, profissional), data e horário, resumo e comprovante. Horários exibidos dentro do funcionamento da clínica (segunda a sexta, 07h às 19h, exceto feriados nacionais; em 24/12 e 31/12, até as 13h), em consultas de 30 minutos |
 | RF04 | Uma consulta por profissional e por consultório em cada horário; o paciente não pode ter duas consultas no mesmo horário; reserva exclusiva com a Web Locks API do navegador, que trata solicitações simultâneas em várias abas |
 | RF06 / UC02 | Cancelamento pelo paciente (só as próprias consultas), pela Recepcionista ou pelo Gestor, a pedido do paciente ou por iniciativa da clínica (motivo obrigatório); solicitante, data e hora registrados; consulta mantida no histórico |
 | RF07 | Após o cancelamento: sugestão dos próximos horários livres do profissional; aviso aos pacientes da mesma especialidade com consulta nos próximos 7 dias úteis; o primeiro que aceitar fica com o horário, o horário anterior dele é liberado (e oferecido de novo), e os demais são avisados |
@@ -124,6 +250,7 @@ Relacionamentos no código:
 - **E-mail único:** o login é feito por e-mail (RF02), então dois usuários não podem ter o mesmo e-mail. O SRS não declara essa regra explicitamente.
 - **Link de definição de senha:** de uso único. O SRS não define prazo de validade para esse link.
 - **"Qualquer profissional":** ao escolher só a especialidade, cada horário aparece uma vez e fica com o primeiro profissional livre, em ordem alfabética. Os horários são exibidos para os próximos 60 dias, 5 dias por vez.
+- **Feriados:** a clínica não atende nos feriados nacionais (1º/1, Sexta-feira Santa, 21/4, 1º/5, 7/9, 12/10, 2/11, 15/11, 20/11 e 25/12). Carnaval e Corpus Christi são pontos facultativos e não entram; feriados municipais também não. Em 24/12 e 31/12, o atendimento vai só até as 13h (última consulta às 12:30). O SRS não trata de feriados nem de expediente reduzido.
 - **Consultório:** alocado automaticamente no momento da confirmação, o primeiro livre em ordem numérica.
 - **Horários vagos (RF07):** são avisados os pacientes cuja consulta é **depois** do horário liberado, para que possam antecipá-la. O SRS não define esse critério.
 - **Datas:** guardadas como texto no formato ISO (o localStorage só armazena texto). O dia da semana segue o padrão do JavaScript (0 = domingo, 1 = segunda-feira).
@@ -168,6 +295,7 @@ medclient/
     ├── servicos/               # Regras de negócio e serviços
     │   ├── agendamento.js      # Horários livres, agendamento e retomada
     │   ├── cancelamento.js     # Cancelamento, horários vagos e remarcação
+    │   ├── calendario.js       # Feriados e expediente reduzido
     │   ├── autenticacao.js     # Login, bloqueio e definição de senha
     │   ├── pacientes.js        # Cadastro de pacientes
     │   ├── sessao.js           # Sessão e permissões
